@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+echo "=========================================="
+echo "    Actualizador de Dotfiles Ryoku OS    "
+echo "=========================================="
+echo ""
+echo "1) Respaldar mi .config actual y aplicar la última versión de Ryoku"
+echo "2) Sobrescribir directamente sin respaldo"
+echo "3) Salir"
+echo ""
+read -p "Selecciona una opción [1-3]: " opcion
+
+case $opcion in
+    1)
+        BACKUP_DIR="$HOME/.config_backup_$(date +%Y%m%m_%H%M%S)"
+        echo "Creando respaldo de tu .config actual en: $BACKUP_DIR"
+        cp -r ~/.config "$BACKUP_DIR"
+        echo "Sincronizando dotfiles..."
+        cp -r /etc/skel/.config/* ~/.config/
+        echo "¡Sincronización completada!"
+        ;;
+    2)
+        echo "Sincronizando dotfiles directamente..."
+        cp -r /etc/skel/.config/* ~/.config/
+        echo "¡Sincronización completada!"
+        ;;
+    3)
+        echo "Operación cancelada."
+        exit 0
+        ;;
+    *)
+        echo "Opción no válida."
+        exit 1
+        ;;
+esac
+
+# Recargar Hyprland en vivo si está ejecutándose
+if pgrep -x "Hyprland" > /dev/null; then
+    echo "Recargando configuración de Hyprland..."
+    hyprctl reload
+fi
