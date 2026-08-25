@@ -1,1 +1,28 @@
+# Archivo de receta para Ryozzite OS
+name: ryozzite-os
+description: Basado en Bazzite con diseño Ryoku (Hyprland + Quickshell)
+base-image: ghcr.io/ublue-os/bazzite-nvidia:stable # Cambia a :stable si no usas Nvidia
+image-version: latest
 
+modules:
+  - type: files
+    # Esto le dice que use lo que subiste a la carpeta files
+    
+  - type: rpm-ostree
+    repos:
+      - https://copr.fedorainfracloud.org/coprs/errornointernet/quickshell/repo/fedora-%OS_VERSION%/errornointernet-quickshell.repo
+    install:
+      - hyprland
+      - quickshell
+      - kitty
+      - swww
+      - hyprlock
+      - jetbrains-mono-fonts-all
+      - qt6-qtwayland
+      - qt6-qtsvg
+      - dolphin
+      - grim
+      - slurp
+      - wl-clipboard
+
+  - type: default-update-strategy
